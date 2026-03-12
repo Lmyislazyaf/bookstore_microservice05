@@ -32,6 +32,23 @@ class Customer(models.Model):
     def __str__(self):
         return f"{self.username} ({self.email})"
 
+
+class Job(models.Model):
+    # Represents a job or employment entry for a customer
+    customer = models.ForeignKey(Customer, on_delete=models.CASCADE, related_name='jobs')
+    title = models.CharField(max_length=100)
+    company = models.CharField(max_length=100, blank=True, null=True)
+    description = models.TextField(blank=True, null=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        db_table = 'job'
+
+    def __str__(self):
+        company = self.company or 'N/A'
+        return f"{self.title} at {company}"
+
     def set_password(self, raw_password):
         self.password = make_password(raw_password)
 

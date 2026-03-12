@@ -7,6 +7,8 @@ urlpatterns = [
 
     # Auth
     path('login/', v.login_page, name='login'),
+    path('login/customer/', v.login_customer_page, name='login_customer'),
+    path('login/staff/', v.login_staff_page, name='login_staff'),
     path('register/', v.register_page, name='register'),
     path('logout/', v.logout_page, name='logout'),
 

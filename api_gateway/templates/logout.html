@@ -10,8 +10,11 @@
 {% endblock %}
 {% block scripts %}
 <script>
+const role = localStorage.getItem('bookstore_role');
 localStorage.removeItem('bookstore_user');
 localStorage.removeItem('bookstore_role');
-window.location.href='/login/';
+if(role==='staff') window.location.href='/login/staff/';
+else if(role==='manager') window.location.href='/login/manager/';
+else window.location.href='/login/customer/';
 </script>
 {% endblock %}

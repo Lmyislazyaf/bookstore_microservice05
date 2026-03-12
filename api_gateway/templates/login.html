@@ -32,9 +32,11 @@ body{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);min-height:100vh
         </div>
         <button type="submit" class="btn btn-primary w-100 py-2 mb-3" id="btn-login">Đăng nhập</button>
     </form>
+    {% if role != 'staff' %}
     <div class="text-center" style="font-size:.88rem">
         Chưa có tài khoản? <a href="/register/" style="color:#6366f1;font-weight:600">Đăng ký</a>
     </div>
+    {% endif %}
 </div>
 {% endblock %}
 {% block scripts %}
@@ -58,11 +60,21 @@ async function doLogin(e) {
     btn.disabled = true; btn.textContent = 'Đang đăng nhập...';
 
     const body = { username, password };
-    const [custData, staffData, mgrData] = await Promise.all([
-        tryLogin('/customers/login/', body),
-        tryLogin('/staff/login/', body),
-        tryLogin('/manager/login/', body)
-    ]);
+    // role passed from view context (customer/staff) or empty for generic
+    const pageRole = '{{ role|default:"" }}';
+    let custData = null, staffData = null, mgrData = null;
+    if (pageRole === 'customer') {
+        custData = await tryLogin('/customers/login/', body);
+    } else if (pageRole === 'staff') {
+        staffData = await tryLogin('/staff/login/', body);
+    } else {
+        // generic login page tries all types
+        [custData, staffData, mgrData] = await Promise.all([
+            tryLogin('/customers/login/', body),
+            tryLogin('/staff/login/', body),
+            tryLogin('/manager/login/', body)
+        ]);
+    }
 
     if (mgrData) {
         setUser(mgrData, 'manager');

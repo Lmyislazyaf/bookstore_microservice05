@@ -6,8 +6,20 @@ def _r(request, template, page):
 
 
 # Auth pages
+
 def login_page(request):
+    # generic login; may render same template without role context
     return render(request, 'login.html')
+
+
+def login_customer_page(request):
+    # login page specifically for customers
+    return render(request, 'login.html', {'role': 'customer'})
+
+
+def login_staff_page(request):
+    # login page specifically for staff users
+    return render(request, 'login.html', {'role': 'staff'})
 
 
 def register_page(request):

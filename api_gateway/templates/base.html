@@ -32,8 +32,19 @@ a{text-decoration:none;color:inherit}
 function getUser(){try{return JSON.parse(localStorage.getItem('bookstore_user'))}catch(e){return null}}
 function getUserRole(){return localStorage.getItem('bookstore_role')||''}
 function setUser(data,role){localStorage.setItem('bookstore_user',JSON.stringify(data));localStorage.setItem('bookstore_role',role);}
-function requireRole(roles){const r=getUserRole();if(!roles.includes(r)){window.location.href='/login/';return false}return true}
-function logout(){localStorage.removeItem('bookstore_user');localStorage.removeItem('bookstore_role');window.location.href='/login/';}
+function requireRole(roles){const r=getUserRole();if(!roles.includes(r)){// choose first suitable login path
+        let target='/login/';
+        if(roles.includes('customer')) target='/login/customer/';
+        else if(roles.includes('staff')) target='/login/staff/';
+        else if(roles.includes('manager')) target='/login/';
+        window.location.href=target;
+        return false;
+    }return true}
+function logout(){const role=getUserRole();localStorage.removeItem('bookstore_user');localStorage.removeItem('bookstore_role');
+    if(role==='staff') window.location.href='/login/staff/';
+    else if(role==='manager') window.location.href='/login/manager/';
+    else window.location.href='/login/customer/';
+}
 
 /* ===== API helper ===== */
 const API_BASE='/api';

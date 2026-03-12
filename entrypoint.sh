@@ -6,7 +6,7 @@ until python -c "
 import os, MySQLdb
 MySQLdb.connect(
     host=os.environ.get('DB_HOST', 'mysql'),
-    port=int(os.environ.get('DB_PORT', '3306')),
+    port=int(os.environ.get('DB_PORT', '3308')),
     user=os.environ.get('DB_USER', 'root'),
     passwd=os.environ.get('DB_PASSWORD', '123456'),
 )

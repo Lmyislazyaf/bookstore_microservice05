@@ -44,7 +44,7 @@ Hệ thống quản lý nhà sách trực tuyến xây dựng theo kiến trúc 
               ┌──────────────────┐
               │   MySQL 8.0      │
               │   :3307 (host)   │
-              │   :3306 (docker) │
+              │   :3308 (docker) │
               │   11 databases   │
               └──────────────────┘
 ```
@@ -128,7 +128,8 @@ Script sẽ tự động đợi API Gateway sẵn sàng, sau đó tạo:
 | Trang | URL |
 |-------|-----|
 | **Trang chủ (Khách hàng)** | http://localhost:8000/ |
-| **Đăng nhập** | http://localhost:8000/login/ |
+| **Đăng nhập (Khách hàng)** | http://localhost:8000/login/customer/ |
+| **Đăng nhập (Nhân viên)** | http://localhost:8000/login/staff/ |
 | **Staff Portal** | http://localhost:8000/staff/ |
 | **Manager Portal** | http://localhost:8000/manager/ |
 | **API Root** | http://localhost:8000/api/ |
@@ -167,7 +168,7 @@ docker exec -it bookstore-micro05-book-service-1 python manage.py shell
 
 ## Chạy local (không Docker)
 
-> Yêu cầu: MySQL đang chạy trên localhost:3306, đã tạo 11 databases.
+> Yêu cầu: MySQL đang chạy trên localhost:3308, đã tạo 11 databases.
 
 ```bash
 # Tạo virtual environment

@@ -361,7 +361,7 @@ function changeQty(d){const el=document.getElementById('bm-qty');el.value=Math.m
 
 async function addToCart(bookId,qty){
     const u=getUser();
-    if(!u){window.location.href='/login/';return;}
+    if(!u){window.location.href='/login/customer/';return;}
     try{
         // Get cart first
         const cart=await apiFetch('/carts/my_cart/?customer_id='+u.id);
